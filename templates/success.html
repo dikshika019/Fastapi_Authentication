@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Successful</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .success-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            color: #2e7d32;
+            margin-top: 0;
+            text-align: center;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 15px;
+        }
+        .data-group {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #333;
+        }
+        .label {
+            font-weight: bold;
+            color: #666;
+            text-transform: uppercase;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .value {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+            word-break: break-all;
+        }
+        .btn {
+            display: block;
+            text-align: center;
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-card">
+        <h2>✓ Registration Complete</h2>
+        <p style="text-align: center; color: #666;">Here is the data successfully stored in your database:</p>
+
+        <div class="data-group">
+            <span class="label">Database Entry ID:</span>
+            <div class="value"># {{ user.id }}</div>
+        </div>
+
+        <div class="data-group">
+            <span class="label">Full Name:</span>
+            <div class="value">{{ user.first_name }} {{ user.last_name }}</div>
+        </div>
+
+        <div class="data-group">
+            <span class="label">Current Status:</span>
+            <div class="value" style="text-transform: capitalize;">{{ user.experience }}</div>
+        </div>
+
+        <div class="data-group">
+            <span class="label">Email Address:</span>
+            <div class="value">{{ user.email }}</div>
+        </div>
+
+        <div class="data-group">
+            <span class="label">Contact Number:</span>
+            <div class="value">{{ user.contact }}</div>
+        </div>
+
+        <div class="data-group">
+            <span class="label">Username:</span>
+            <div class="value" style="font-weight: bold; color: #007bff;">{{ user.username }}</div>
+        </div>
+
+        <div class="data-group">
+            <span class="label">Encrypted Password Hash:</span>
+            <div class="value" style="font-size: 11px; color: #c62828; font-family: monospace;">{{ user.hashed_password }}</div>
+        </div>
+
+        <a href="/" class="btn">Register Another User</a>
+    </div>
+
+</body>
+</html>
